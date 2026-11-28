@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+gpu_env
+__pycache__
+*.pyc
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+.dvc/
+tests/
+k8s/
+.github/
