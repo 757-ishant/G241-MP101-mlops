@@ -1,0 +1,45 @@
+data:
+  raw_train: "data/raw/train.csv"
+  raw_later: "data/raw/later.csv"
+  holdout_features: "data/raw/holdout_features.csv"
+  clean_train: "data/processed/train_clean.csv"
+
+cleaning:
+  unit_mixup_col: "house_area_sqft"
+  unit_mixup_group: "Feeder-2"
+  unit_mixup_factor: 0.0929
+  sentinel_col: "rooms"
+  sentinel_value: -1
+  stuck_col: "ac_hours_per_day"
+  stuck_start_date: "2026-04-16"
+  stuck_end_date: "2026-05-01"
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "mp101-bhopal-electricity"
+  registered_model_name: "mp101-units-predictor"
+
+model:
+  target: "units_kwh"
+  numeric_features:
+    - "rooms"
+    - "members"
+    - "ac_hours_per_day"
+    - "avg_temp_c"
+    - "house_area_sqft"
+    - "solar_kw"
+  categorical_features:
+    - "connection"
+    - "feeder"
+  random_state: 42
+  test_size: 0.2
+
+monitoring:
+  psi_bins: 10
+  retrain_split: 0.7
+  promotion_threshold: 0.12
+
+outputs:
+  model_path: "models/model.joblib"
+  holdout_predictions: "predictions/holdout_predictions.csv"
+  findings_path: "reports/findings.yaml"
