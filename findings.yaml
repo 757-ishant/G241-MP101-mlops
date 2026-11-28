@@ -1,0 +1,53 @@
+group_id: G241
+problem_id: MP101
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: true
+    column: house_area_sqft
+    group_value: Feeder-2
+    factor: 0.0929
+  sentinel_value:
+    present: true
+    column: rooms
+    value: -1
+    count: 42
+  duplicate_rows:
+    present: true
+    count: 26
+  stuck_sensor:
+    present: true
+    column: ac_hours_per_day
+    start_date: '2026-04-16'
+    end_date: '2026-05-01'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null
+tracking:
+  experiment_name: mp101-bhopal-electricity
+  best_run_id: 762231a45ba748cd85b768d851f7fdc2
+  registered_model_name: mp101-units-predictor
+  champion_version: 4
+monitoring:
+  psi:
+    rooms: 0.0262
+    members: 0.0041
+    ac_hours_per_day: 0.0997
+    avg_temp_c: 6.6048
+    house_area_sqft: 0.0331
+    solar_kw: 0.0866
+  most_drifted_feature: avg_temp_c
+  mae_by_group:
+    Feeder-1: 230.0333
+    Feeder-2: 43.9701
+    Feeder-3: 43.3481
+  worst_served_group: Feeder-1
+  mae_v1_on_check: 85.849
+  mae_v2_on_check: 46.2477
+  decision: promote
